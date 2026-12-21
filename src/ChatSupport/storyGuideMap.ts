@@ -45,7 +45,7 @@ export const STORY_GUIDE_MAP: Record<string, StoryGuideEntry> = {
       '注入方法: .storybook/preview.tsx の Decorator が全 Story にチャットを配置',
       'ページ文脈: 現在の Story の title / description / args がチャットに渡り、「これは何？」に文脈込みで回答できる',
       'AI キー未設定でも動く: ローカル FAQ（src/ChatSupport/faqDatabase.ts）が回答を返す',
-      'API キー設定: .env に VITE_OPENAI_API_KEY 等を記述（.env.example 参照、実値はコミットしない）',
+      'APIキー設定: チャットの設定パネルに入力する。環境変数では渡さない',
     ],
     references: ['https://storybook.js.org/docs'],
     related: ['Components/Button', 'Components/Alert', 'Tokens/Colors'],

@@ -67,21 +67,12 @@ const config = {
       },
       // 環境変数を define に追加
       //
-      // 資格情報は build（configType === 'PRODUCTION'）では常に空にする。
+      // 資格情報はここに足さない。
       // define した値はバンドルに平文で焼き込まれ、配信された時点で
       // 無認証の GET で誰でも取得できるため、共有ビルドに載せてはいけない。
-      // 環境変数の設定漏れに頼らず、ビルド種別で機械的に落とす。
       // 公開ビルドで AI を動かす場合は api/ai.ts のバックエンド経由か、
       // 利用者が自分のキーを入力する運用（設定パネル）を使う。
       define: {
-        'import.meta.env.VITE_OPENAI_API_KEY': JSON.stringify(
-          configType === 'PRODUCTION' ? '' : freshEnv.VITE_OPENAI_API_KEY || ''
-        ),
-        'import.meta.env.VITE_GOOGLE_GENERATIVE_AI_API_KEY': JSON.stringify(
-          configType === 'PRODUCTION'
-            ? ''
-            : freshEnv.VITE_GOOGLE_GENERATIVE_AI_API_KEY || ''
-        ),
         'import.meta.env.VITE_OPENAI_MODEL': JSON.stringify(
           freshEnv.VITE_OPENAI_MODEL || 'gpt-6-luna'
         ),

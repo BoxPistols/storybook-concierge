@@ -97,15 +97,9 @@ Claude Code なら、このスキルを `~/.claude/skills/` か対象プロジ�
 
 ## API キーを使う場合
 
-自由質問に AI で答えさせたい場合は、`.env.example` を `.env` にコピーしてキーを設定します。
+自由質問にAIで答えさせたい場合は、`pnpm storybook`で開き、チャットの設定パネル（歯車アイコン）にキーを入力します。キーはブラウザのlocalStorageに保存されます。
 
-```bash
-cp .env.example .env
-# VITE_OPENAI_API_KEY=... を設定
-pnpm storybook
-```
-
-各項目の説明は [.env.example](./.env.example) を参照してください。
+既定のモデルなど、キー以外の設定は[.env.example](./.env.example)を参照してください。
 
 ### 共有キーを配らない設計
 
@@ -113,10 +107,10 @@ pnpm storybook
 
 | モード               | キーの置き場所                                               | 用途             |
 | -------------------- | ------------------------------------------------------------ | ---------------- |
-| Direct Mode（開発）  | `.env` の `VITE_OPENAI_API_KEY`（ブラウザから直接呼ぶ）      | ローカル開発のみ |
+| Direct Mode（開発）  | チャットの設定パネル（ブラウザから直接呼ぶ）                 | ローカル開発のみ |
 | Backend Mode（本番） | サーバー環境変数（`OPENAI_API_KEY` 等、`VITE_` prefix なし） | 公開デプロイ     |
 
-- `build-storybook`（本番ビルド）では、`.storybook/main.cjs` が **資格情報の define をビルド種別で機械的に空文字にする**ため、`.env` にキーが残っていても共有ビルドには焼き込まれません
+- `.storybook/main.cjs`はキーの環境変数を読まないため、`.env`にキーが残っていてもバンドルには入りません
 - 本番は同一オリジンの `/api/ai`（[api/ai.ts](./api/ai.ts)、Vercel Function）を経由します。キーはサーバー側にだけ存在し、`lib/ratelimit.ts` が IP ごとの日次上限を適用します
 - 利用者が自前キーを持つ場合は `X-User-API-Key` ヘッダーで送り、レート制限を免除できます
 - Origin 許可リストは硬い天井にはならないため、**請求の上限はプロバイダ側の予算設定**で設けてください
